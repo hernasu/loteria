@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lucky Numbers Colombia</title>
+    <style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:linear-gradient(135deg,#1a1a2e,#16213e,#0f3460);min-height:100vh;color:#fff;padding:20px}
+.container{max-width:800px;margin:0 auto}
+.header{text-align:center;padding:25px;background:linear-gradient(135deg,#f39c12,#e74c3c);border-radius:15px;margin-bottom:20px}
+.header h1{font-size:2em;margin-bottom:8px}
+.date-box{background:rgba(0,0,0,0.2);padding:10px 25px;border-radius:25px;display:inline-block;margin-top:10px}
+.tabs{display:flex;gap:5px;margin-bottom:20px;flex-wrap:wrap}
+.tab{padding:12px 20px;background:rgba(255,255,255,0.1);border-radius:10px;cursor:pointer}
+.tab:hover{background:rgba(255,255,255,0.2)}
+.tab.active{background:rgba(243,156,18,0.3);border:2px solid #f39c12}
+.tab-content{display:none}
+.tab-content.active{display:block}
+.card{background:rgba(255,255,255,0.08);border-radius:15px;padding:25px;margin-bottom:20px}
+.card h2{color:#f39c12;margin-bottom:20px}
+.lottery-select{width:100%;padding:15px;border-radius:12px;border:2px solid #f39c12;background:rgba(0,0,0,0.3);color:#fff;font-size:16px;margin-bottom:15px}
+.lottery-select option{background:#1a1a2e}
+.btn{padding:15px 30px;background:linear-gradient(135deg,#f39c12,#e74c3c);color:#fff;border:none;border-radius:25px;font-size:16px;font-weight:bold;cursor:pointer;margin:5px}
+.btn:hover{transform:scale(1.05)}
+.btn-purple{background:linear-gradient(135deg,#9b59b6,#8e44ad)}
+.prediction-box{background:linear-gradient(135deg,rgba(243,156,18,0.2),rgba(231,76,60,0.15));border:2px solid #f39c12;border-radius:20px;padding:30px;text-align:center;margin:20px 0}
+.balls{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:20px 0}
+.ball{width:60px;height:60px;border-radius:50%;background:linear-gradient(135deg,#f39c12,#e67e22);display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:24px;box-shadow:0 5px 20px rgba(243,156,18,0.4)}
+.ball.super{background:linear-gradient(135deg,#3498db,#2980b9)}
+.locked{background:#27ae60;color:#fff;padding:10px 25px;border-radius:25px;display:inline-block;margin-top:15px}
+.all-lotteries{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:15px;margin-top:20px}
+.lottery-card{background:rgba(255,255,255,0.08);border-radius:12px;padding:20px;cursor:pointer;border:2px solid transparent}
+.lottery-card:hover{border-color:#f39c12}
+.lottery-card h4{color:#f39c12;margin-bottom:10px}
+.oraculo-section{background:rgba(255,255,255,0.03);border-radius:15px;padding:20px;margin-bottom:15px}
+.form-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:15px}
+.form-row select{flex:1;min-width:100px}
+.suenos-input{width:100%;padding:15px;border-radius:12px;border:2px solid #9b59b6;background:rgba(0,0,0,0.3);color:#fff;font-size:16px;margin-bottom:10px}
+.suenos-result{background:linear-gradient(135deg,rgba(155,89,182,0.2),rgba(142,68,173,0.1));border:2px solid #9b59b6;border-radius:15px;padding:25px;text-align:center}
+.suenos-numeros{display:flex;justify-content:center;gap:15px;margin:20px 0}
+.suenos-categorias{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:10px}
+.suenos-cat-btn{background:rgba(255,255,255,0.1);border-radius:10px;padding:15px;text-align:center;cursor:pointer}
+.suenos-cat-btn:hover{background:rgba(243,156,18,0.2)}
+.ritual-destacado{background:linear-gradient(135deg,rgba(243,156,18,0.15),rgba(231,76,60,0.1));border:2px solid #f39c12;border-radius:15px;padding:25px}
+.cartas-tiradas{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;margin:20px 0;padding:25px;background:rgba(155,89,182,0.15);border-radius:20px}
+.numeros-tarot{background:linear-gradient(135deg,rgba(39,174,96,0.2),rgba(46,204,113,0.1));border:2px solid #27ae60;border-radius:20px;padding:25px;text-align:center;margin-top:20px}
+.decreto-item{background:rgba(39,174,96,0.1);border-left:4px solid #27ae60;border-radius:0 12px 12px 0;padding:15px;margin-bottom:10px;font-style:italic}
+.tirada-btn{background:rgba(155,89,182,0.3);border:2px solid #9b59b6}
+.tirada-btn.active{background:linear-gradient(135deg,#9b59b6,#8e44ad);border-color:#f39c12}
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>🎰 Lucky Numbers Colombia</h1>
+        <p>Predicciones Diarias</p>
+        <div class="date-box" id="currentDate"></div>
+    </div>
+    <div class="tabs">
+        <div class="tab active" onclick="showTab('predicciones')">Predicciones</div>
+        <div class="tab" onclick="showTab('oraculo')">🔮 Oráculo</div>
+        <div class="tab" onclick="showTab('cartas')">Cartas</div>
+        <div class="tab" onclick="showTab('suenos')">Sueños</div>
+        <div class="tab" onclick="showTab('rituales')">🕯️ Rituales</div>
+    </div>
+    <div id="predicciones" class="tab-content active">
+        <div class="card">
+            <h2>Predicción del Día</h2>
+            <select class="lottery-select" id="lotterySelect">
+                <option value="baloto">Baloto (1-43 + Super)</option>
+                <option value="bogota">Lotería de Bogotá</option>
+                <option value="medellin">Lotería de Medellín</option>
+                <option value="valle">Lotería del Valle</option>
+                <option value="chance">Chance</option>
+            </select>
+            <div style="text-align:center;">
+                <button class="btn" onclick="showPrediction()">🎯 Ver Predicción</button>
+            </div>
+            <div class="prediction-box" id="predictionBox" style="display:none;">
+                <h3 id="lotteryTitle"></h3>
+                <div class="balls" id="predictionBalls"></div>
+                <div class="locked">✅ Predicción fija para hoy</div>
+            </div>
+            <h3 style="color:#f39c12;margin:30px 0 15px;text-align:center;">Todas las Loterías</h3>
+            <div class="all-lotteries" id="allLotteries"></div>
+        </div>
+    </div>
+    <div id="oraculo" class="tab-content">
+        <div class="card">
+            <h2>🔮 Oráculo Numérico</h2>
+            <div class="oraculo-section">
+                <h3 style="color:#f39c12;">🔺 Pirámide de la Suerte</h3>
+                <div class="form-row">
+                    <select id="piramideDia" class="lottery-select"><option value="">Día</option></select>
+                    <select id="piramideMes" class="lottery-select">
+                        <option value="">Mes</option><option value="1">Enero</option><option value="2">Febrero</option>
+                        <option value="3">Marzo</option><option value="4">Abril</option>
+                        <option value="5">Mayo</option><option value="6">Junio</option>
+                        <option value="7">Julio</option><option value="8">Agosto</option>
+                        <option value="9">Sept</option><option value="10">Octubre</option>
+                        <option value="11">Nov</option><option value="12">Dic</option>
+                    </select>
+                    <select id="piramideAno" class="lottery-select"><option value="">Año</option></select>
+                </div>
+                <button class="btn" onclick="calcularPiramide()">Calcular</button>
+                <div id="piramideResultado" style="display:none;margin-top:20px;"></div>
+            </div>
+            <hr style="border-color:rgba(255,255,255,0.1);margin:20px 0;">
+            <div class="oraculo-section">
+                <h3 style="color:#9b59b6;">📝 Conversor de Nombres</h3>
+                <input type="text" id="nombreConvertir" class="suenos-input" placeholder="Escribe un nombre...">
+                <button class="btn btn-purple" onclick="convertirNombre()">Convertir</button>
+                <div id="nombreResultado" style="display:none;margin-top:20px;"></div>
+            </div>
+        </div>
+    </div>
+    <div id="cartas" class="tab-content">
+        <div class="card">
+            <h2>Tirada de Cartas</h2>
+            <div style="text-align:center;margin-bottom:20px;">
+                <button class="btn tirada-btn active" id="btn3" onclick="selectTirada(3)">3 Cartas</button>
+                <button class="btn tirada-btn" id="btn5" onclick="selectTirada(5)">5 Cartas</button>
+            </div>
+            <div style="text-align:center;">
+                <button class="btn btn-purple" onclick="tirarCartas()">🎴 Tirar Cartas</button>
+            </div>
+            <div id="tiradaResult" style="display:none;">
+                <div class="cartas-tiradas" id="cartasTiradas"></div>
+                <div class="numeros-tarot" id="numerosTarot"></div>
+            </div>
+        </div>
+    </div>
+    <div id="suenos" class="tab-content">
+        <div class="card">
+            <h2>🛏️ Sueños y Lotería</h2>
+            <div class="suenos-buscar">
+                <input type="text" class="suenos-input" id="suenoInput" placeholder="¿Qué soñaste?">
+                <button class="btn btn-purple" onclick="buscarSueno()">Buscar</button>
+            </div>
+            <div id="suenoResult" style="display:none;" class="suenos-result">
+                <h3 id="suenoTitulo"></h3>
+                <div class="suenos-numeros" id="suenoNumeros"></div>
+            </div>
+            <h4 style="color:#f39c12;margin:20px 0;">Categorías:</h4>
+            <div class="suenos-categorias">
+                <div class="suenos-cat-btn" onclick="mostrarCat('animales')">🐾 Animales</div>
+                <div class="suenos-cat-btn" onclick="mostrarCat('dinero')">💰 Dinero</div>
+                <div class="suenos-cat-btn" onclick="mostrarCat('agua')">💧 Agua</div>
+                <div class="suenos-cat-btn" onclick="mostrarCat('familia')">👨‍👩‍👧 Familia</div>
+            </div>
+        </div>
+    </div>
+    <div id="rituales" class="tab-content">
+        <div class="card">
+            <h2>🕯️ Rituales de Abundancia</h2>
+            <div class="ritual-destacado">
+                <h3 style="color:#f39c12;">✨ Ritual del Día</h3>
+                <div id="ritualDelDia"></div>
+            </div>
+            <h3 style="color:#27ae60;margin:20px 0;">🗣️ Decretos</h3>
+            <div id="decretosContainer"></div>
+        </div>
+    </div>
+</div>
+<script>
+let selectedTirada=3;
+const lotteries={baloto:{name:'Baloto',min:1,max:43,count:5,superMin:1,superMax:16},bogota:{name:'Lotería de Bogotá',min:0,max:9,count:4},medellin:{name:'Lotería de Medellín',min:0,max:9,count:4},valle:{name:'Lotería del Valle',min:0,max:9,count:4},chance:{name:'Chance',min:0,max:9,count:4}};
+const dreamDict={agua:[4,22,35],mar:[7,17,28],rio:[3,33],lluvia:[5,15,25],dinero:[6,16,26,36],oro:[8,18,28],plata:[2,12,22],serpiente:[9,19,29],perro:[1,11,21],gato:[3,13,23],caballo:[5,15,35],pajaro:[7,17,27],pez:[8,18,28],muerto:[4,14,24],funeral:[9,19],tumba:[6,16],boda:[2,12,22],fiesta:[5,15,25],baile:[7,17],casa:[1,11,21],puerta:[3,13],ventana:[5,15],carro:[6,16,26],avion:[8,18,28],viaje:[9,19,29],bebe:[1,11,21],nino:[2,12],hijo:[4,14],madre:[5,15,25],padre:[6,16,26],hermano:[7,17]};
+const tarotCards=[{num:0,name:'El Loco',emoji:'🃏',lucky:[0,7,9]},{num:1,name:'El Mago',emoji:'🎩',lucky:[1,8,10]},{num:2,name:'Sacerdotisa',emoji:'🌙',lucky:[2,11,20]},{num:3,name:'Emperatriz',emoji:'👑',lucky:[3,12,21]},{num:4,name:'Emperador',emoji:'🏛️',lucky:[4,13,22]},{num:5,name:'Sacerdote',emoji:'📿',lucky:[5,14,23]},{num:6,name:'Enamorados',emoji:'❤️',lucky:[6,15,24]},{num:7,name:'Carro',emoji:'🏰',lucky:[7,16,25]},{num:8,name:'Justicia',emoji:'⚖️',lucky:[8,17,26]},{num:9,name:'Ermitaño',emoji:'🏮',lucky:[9,18,27]},{num:10,name:'Rueda',emoji:'🎡',lucky:[10,19,28]},{num:11,name:'Fuerza',emoji:'🦁',lucky:[11,20,29]},{num:12,name:'Colgado',emoji:'🙃',lucky:[12,21,30]},{num:13,name:'Muerte',emoji:'💀',lucky:[13,22,31]},{num:14,name:'Templanza',emoji:'🏺',lucky:[14,23,32]},{num:15,name:'Diablo',emoji:'😈',lucky:[15,24,33]},{num:16,name:'Torre',emoji:'🗼',lucky:[16,25,34]},{num:17,name:'Estrella',emoji:'⭐',lucky:[17,26,35]},{num:18,name:'Luna',emoji:'🌕',lucky:[18,27,36]},{num:19,name:'Sol',emoji:'☀️',lucky:[19,28,37]},{num:20,name:'Juicio',emoji:'📯',lucky:[20,29,38]},{num:21,name:'Mundo',emoji:'🌍',lucky:[21,30,39]}];
+const rituals=[{title:'Ritual de la Vela Verde',steps:['Enciende una vela verde a las 7 PM','Visualiza dinero fluyendo','Di: La prosperidad me llega']},{title:'Ritual del Espejo',steps:['Escribe tus números','Pégalo en tu espejo','Míralo cada mañana']}];
+const decretos=['El dinero fluye hacia mí','Soy un imán para la prosperidad','Merezco ganar','La suerte está conmigo','Atraigo abundancia'];
+
+function seededRandom(seed){let s=seed;return function(){s=Math.sin(s)*10000;return s-Math.floor(s)}}
+function getDateSeed(){const d=new Date();return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate()}
+
+function showTab(tabId){document.querySelectorAll('.tab-content').forEach(t=>t.classList.remove('active'));document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));document.getElementById(tabId).classList.add('active');event.target.classList.add('active')}
+
+function showPrediction(){const type=document.getElementById('lotterySelect').value;const lot=lotteries[type];const rand=seededRandom(getDateSeed()+type.charCodeAt(0));const nums=[];for(let i=0;i<lot.count;i++){nums.push(Math.floor(rand()*(lot.max-lot.min+1))+lot.min)}let html='<div class="balls">';nums.forEach(n=>html+='<div class="ball">'+String(n).padStart(2,'0')+'</div>');if(lot.superMax){html+='<div class="ball super">'+String(Math.floor(rand()*(lot.superMax-lot.superMin+1))+lot.superMin).padStart(2,'0')+'</div>'}html+='</div>';document.getElementById('predictionBalls').innerHTML=html;document.getElementById('lotteryTitle').textContent=lot.name;document.getElementById('predictionBox').style.display='block'}
+
+function showAllLotteries(){let html='';Object.keys(lotteries).forEach(key=>{const lot=lotteries[key];const rand=seededRandom(getDateSeed()+key.charCodeAt(0));const nums=[];for(let i=0;i<lot.count;i++){nums.push(String(Math.floor(rand()*(lot.max-lot.min+1))+lot.min).padStart(2,'0'))}html+='<div class="lottery-card"><h4>'+lot.name+'</h4><div class="balls">'+nums.map(n=>'<div class="ball">'+n+'</div>').join('')+'</div></div>'});document.getElementById('allLotteries').innerHTML=html}
+
+function initPiramide(){for(let i=1;i<=31;i++){document.getElementById('piramideDia').innerHTML+='<option value="'+i+'">'+i+'</option>'}for(let i=1950;i<=2010;i++){document.getElementById('piramideAno').innerHTML+='<option value="'+i+'">'+i+'</option>'}}
+
+function calcularPiramide(){const d=parseInt(document.getElementById('piramideDia').value);const m=parseInt(document.getElementById('piramideMes').value);const a=parseInt(document.getElementById('piramideAno').value);if(!d||!m||!a){alert('Selecciona fecha completa');return}const fecha=String(d).padStart(2,'0')+String(m).padStart(2,'0')+a;let total=fecha.split('').reduce((a,b)=>a+parseInt(b),0);while(total>9){total=String(total).split('').reduce((a,b)=>a+parseInt(b),0)}document.getElementById('piramideResultado').innerHTML='<div class="prediction-box"><h4>Tu número:</h4><div class="balls"><div class="ball">'+total+'</div></div></div>';document.getElementById('piramideResultado').style.display='block'}
+
+function convertirNombre(){const nombre=document.getElementById('nombreConvertir').value.toUpperCase();if(!nombre){alert('Escribe un nombre');return}const valores={A:1,B:2,C:3,D:4,E:5,F:6,G:7,H:8,I:9,J:1,K:2,L:3,M:4,N:5,Ñ:6,O:7,P:8,Q:9,R:1,S:2,T:3,U:4,V:5,W:6,X:7,Y:8,Z:9};let total=0;nombre.split('').forEach(c=>{if(valores[c])total+=valores[c]});while(total>9){total=String(total).split('').reduce((a,b)=>a+parseInt(b),0)}document.getElementById('nombreResultado').innerHTML='<div class="prediction-box"><h4>"'+nombre+'" = '+total+'</h4></div>';document.getElementById('nombreResultado').style.display='block'}
+
+function selectTirada(n){selectedTirada=n;document.querySelectorAll('.tirada-btn').forEach(b=>b.classList.remove('active'));document.getElementById('btn'+n).classList.add('active')}
+
+function tirarCartas(){const rand=seededRandom(Date.now());const shuffled=[...tarotCards].sort(()=>rand()-0.5).slice(0,selectedTirada);let html='';shuffled.forEach(card=>{html+='<div class="carta-resultado"><div class="ball">'+card.num+'</div><p><b>'+card.emoji+' '+card.name+'</b></p></div>'});document.getElementById('cartasTiradas').innerHTML=html;let lucky=shuffled.flatMap(c=>c.lucky).slice(0,5);document.getElementById('numerosTarot').innerHTML='<h3 style="color:#27ae60;">Números de la Suerte</h3><div class="balls">'+lucky.map(n=>'<div class="ball">'+n+'</div>').join('')+'</div>';document.getElementById('tiradaResult').style.display='block'}
+
+function buscarSueno(){const input=document.getElementById('suenoInput').value.toLowerCase();let found=null;Object.keys(dreamDict).forEach(key=>{if(input.includes(key))found={key:key,nums:dreamDict[key]}});if(found){document.getElementById('suenoTitulo').textContent='"'+found.key+'"';document.getElementById('suenoNumeros').innerHTML=found.nums.map(n=>'<div class="ball">'+n+'</div>').join('')}else{const rand=seededRandom(Date.now());document.getElementById('suenoTitulo').textContent='"'+input+'"';document.getElementById('suenoNumeros').innerHTML=[1,2,3].map(()='<div class="ball">'+Math.floor(rand()*43+1)+'</div>').join('')}document.getElementById('suenoResult').style.display='block'}
+
+function mostrarCat(cat){const cats={animales:['perro','gato','serpiente','caballo'],dinero:['dinero','oro','plata'],agua:['agua','mar','rio','lluvia'],familia:['madre','padre','hermano']};const items=cats[cat]||[];let html='<div style="margin-top:15px">';items.forEach(item=>{if(dreamDict[item])html+='<div style="margin:10px 0;"><b>'+item+'</b>: '+dreamDict[item].join(', ')+'</div>'});html+='</div>';document.getElementById('suenoResult').innerHTML=html;document.getElementById('suenoResult').style.display='block'}
+
+function showRitual(){const rand=seededRandom(getDateSeed());const ritual=rituals[Math.floor(rand()*rituals.length)];let html='<h4>'+ritual.title+'</h4><ol style="margin:15px 0;line-height:2;">';ritual.steps.forEach(s=>html+='<li>'+s+'</li>');html+='</ol>';document.getElementById('ritualDelDia').innerHTML=html}
+
+function showDecretos(){const rand=seededRandom(Date.now());const shuffled=[...decretos].sort(()=>rand()-0.5).slice(0,3);document.getElementById('decretosContainer').innerHTML=shuffled.map(d=>'<div class="decreto-item">✨ "'+d+'"</div>').join('')}
+
+function updateDate(){const d=new Date();document.getElementById('currentDate').textContent=d.toLocaleDateString('es-CO',{weekday:'long',year:'numeric',month:'long',day:'numeric'})}
+
+updateDate();showAllLotteries();initPiramide();showRitual();showDecretos();
+</script>
+</body>
+</html>
